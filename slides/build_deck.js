@@ -202,7 +202,7 @@ pres.addSection({ title: "Overview" });
       { x: x + 0.05, y: y + 1.05, w: w - 0.1, h: 0.5, align: "center", valign: "middle", margin: 0, isTextBox: true });
     if (i < 4) arrowR(s, x + w + 0.04, y + h / 2 - 0.15, 0.17, 0.3);
   });
-  s.addNotes("[20초] 질문은 3.9 V NVPF 양극을 쓰는 ESS에서 hard carbon을 대체할 Na 음극이 있는가입니다. hard carbon의 한계, M3GNet과 MD 계산 순서, Li→Na 치환 후보, 검증과 확산, 결론 TiO2 순서로 말씀드리겠습니다.");
+  s.addNotes("[20초] 질문은 3.1 V NFPP 양극을 쓰는 ESS에서 hard carbon을 대체할 Na 음극이 있는가입니다. hard carbon의 한계, M3GNet과 MD 계산 순서, Li→Na 치환 후보, 검증과 확산, 결론 TiO2 순서로 말씀드리겠습니다.");
 }
 
 // ======================================================================
@@ -213,10 +213,10 @@ pres.addSection({ title: "Background" });
   const s = content("Background", "Why not hard carbon?");
   frame(s, 0.5, FY, 4.4, FH1, "Anode voltage profile");
   figure(s, FIG("fig_voltage_profile.png"), 0.6, 1.45, 4.2, 3.25, "voltage profile");
-  frame(s, 5.1, FY, 4.4, FH1, `Anode design space (vs NVPF ${DATA.cathode.voltage} V)`);
+  frame(s, 5.1, FY, 4.4, FH1, `Anode design space (vs ${DATA.cathode.name} ${DATA.cathode.voltage} V)`);
   figure(s, FIG("fig_energy_map.png"), 5.2, 1.45, 4.2, 3.25, "anode design space");
   bullets(s, ["Hard carbon은 0 V 근처에서 작동 → Na 석출 위험 → 0.05~1.0 V 음극 탐색"]);
-  s.addNotes("[55초] 왼쪽 회색 점선은 hard carbon의 전형적인 전압 곡선을 그린 개략도로, 용량 대부분이 0 V 근처 평탄 구간에서 나옵니다. 빨간 띠인 0.05 V 아래에서는 빠른 충전 시 Na 금속이 석출될 수 있습니다. 주황 선은 TiO2 계산 결과로 0.89 V에서 평탄합니다. 오른쪽은 NVPF 양극과 짝지은 셀 에너지를 hard carbon 대비 배수로 그린 지도입니다. 점선은 0.6배에서 1.2배 등고선이고, hard carbon은 1배 위에 있습니다. 1 V를 넘는 회색 영역은 전압 손실이 커서 제외합니다. TiO2는 약 0.7배, 합금들은 1배 이상입니다. 그래서 0.05에서 1 V 사이에서 대안을 찾았습니다.");
+  s.addNotes("[55초] 왼쪽 회색 점선은 hard carbon의 전형적인 전압 곡선을 그린 개략도로, 용량 대부분이 0 V 근처 평탄 구간에서 나옵니다. 빨간 띠인 0.05 V 아래에서는 빠른 충전 시 Na 금속이 석출될 수 있습니다. 주황 선은 TiO2 계산 결과로 0.89 V에서 평탄합니다. 오른쪽은 NFPP 양극과 짝지은 셀 에너지를 hard carbon 대비 배수로 그린 지도입니다. 점선은 0.6배에서 1.2배 등고선이고, hard carbon은 1배 위에 있습니다. 1 V를 넘는 회색 영역은 전압 손실이 커서 제외합니다. TiO2는 약 0.6배, 합금들은 대부분 1배 이상입니다. 그래서 0.05에서 1 V 사이에서 대안을 찾았습니다.");
 }
 
 // ======================================================================
@@ -323,7 +323,7 @@ pres.addSection({ title: "Conclusion" });
   { x: 6.8, y: 1.5, w: 2.6, h: 2.7, align: "center", valign: "middle", margin: 0, isTextBox: true });
   s.addText("github.com/mr-yyyy/na-anode-screening", { x: 6.75, y: 4.35, w: 2.7, h: 0.3, fontSize: 8.5, color: "7F7F7F", align: "center", margin: 0, isTextBox: true });
   bullets(s, [`석출·부피 팽창 위험이 없는 ESS 음극 — 에너지는 hard carbon의 ${Math.round(F.E_vs_HC * 100)} %`]);
-  s.addNotes("[50초] 다섯 조건을 모두 통과한 음극은 anatase TiO2 하나입니다. Ti 두 개당 Na 하나가 들어가 NaTi2O4가 되고, 평균 0.89 V, 168 mAh/g, 부피 변화 20 %, 활성화 에너지 0.49 eV입니다. 에너지는 hard carbon의 67 %지만 석출과 부피 팽창 위험이 없어 ESS 음극에 적합합니다. 한계는 전압 오차 0.34 V와 고온 MD 외삽이므로 DFT와 NEB로 재확인하고, 느린 확산은 나노 입자와 탄소 코팅으로 보완하겠습니다. 코드는 GitHub에 공개했습니다. 감사합니다.");
+  s.addNotes("[50초] 다섯 조건을 모두 통과한 음극은 anatase TiO2 하나입니다. Ti 두 개당 Na 하나가 들어가 NaTi2O4가 되고, 평균 0.89 V, 168 mAh/g, 부피 변화 20 %, 활성화 에너지 0.49 eV입니다. 에너지는 hard carbon의 63 %지만 석출과 부피 팽창 위험이 없어 ESS 음극에 적합합니다. 한계는 전압 오차 0.34 V와 고온 MD 외삽이므로 DFT와 NEB로 재확인하고, 느린 확산은 나노 입자와 탄소 코팅으로 보완하겠습니다. 코드는 GitHub에 공개했습니다. 감사합니다.");
 }
 
 (async () => {

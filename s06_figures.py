@@ -100,7 +100,7 @@ def fig_energy_map(d):
                 fontsize=8, fontweight="bold", color=ORANGE)
     for a in d["alloys"]:
         ax.scatter(a["Q"], a["V"], s=40, c=NAVY, edgecolor="k", lw=0.5, zorder=5)
-        ax.annotate(sub(a["discharged"]), (a["Q"], a["V"]), (-6, 6) if a["Q"] > 2000 else (5, 4), textcoords="offset points", fontsize=8.5, ha="right" if a["Q"] > 2000 else "left",
+        ax.annotate(sub(a["discharged"]), (a["Q"], a["V"]), (-6, -14) if a["Q"] > 2000 else (5, 4), textcoords="offset points", fontsize=8.5, ha="right" if a["Q"] > 2000 else "left",
                     color=NAVY)
     ax.set_xscale("log")
     ax.set_xlim(100, 3000)
@@ -109,7 +109,7 @@ def fig_energy_map(d):
     ax.set_xticklabels(["100", "200", "500", "1000", "2000"])
     ax.set_xlabel("Anode capacity (mAh g$^{-1}$)")
     ax.set_ylabel("Anode voltage (V vs Na/Na$^+$)")
-    ax.text(0.98, 0.97, f"vs NVPF ({config.CATHODE['voltage']} V)\ncontour: E$_{{cell}}$ / E$_{{HC}}$",
+    ax.text(0.98, 0.97, f"vs {config.CATHODE['name']} ({config.CATHODE['voltage']} V)\ncontour: E$_{{cell}}$ / E$_{{HC}}$",
             transform=ax.transAxes, ha="right", va="top", fontsize=8, color=BLUE, zorder=8,
             bbox=dict(boxstyle="square,pad=0.25", fc="white", ec="none", alpha=0.9))
     save(fig, "fig_energy_map.png", rect=AX_FULL)
@@ -192,10 +192,10 @@ def fig_tradeoff(d):
     ax.text(config.MAX_DV_PERCENT + 6, 0.1, "ΔV ≤ 30 %", color="#38761D", fontsize=8)
     for p in t:
         if p["group"] == "합금" and p["E"] > 0.9:
-            off = {"Na3P": (0, -12), "Na15Sn4": (0, 6), "Na3Sn": (-5, 3), "NaSi": (6, -3), "Na3Bi": (-7, 4)}.get(p["label"], (4, 3))
+            off = {"Na3P": (0, -12), "Na15Sn4": (0, 6), "Na3Sn": (-5, 3), "NaSi": (6, -3), "Na3Bi": (7, -5)}.get(p["label"], (4, 3))
             ax.annotate(sub(p["label"]), (p["dV"], p["E"]), off, textcoords="offset points", fontsize=8,
                         color=NAVY, ha="right" if off[0] < 0 else "center" if off[0] == 0 else "left")
-    callout(ax, 110, 0.93, 420, 1.4, "에너지 > hard carbon\n= 모두 합금, 부피 2.3~5배", 300, 0.72, ha="center")
+    callout(ax, 110, 1.0, 450, 1.4, "에너지 > hard carbon\n= 모두 합금, 부피 2.3~5배", 300, 0.72, ha="center")
     ax.set_xlim(0, 460)
     ax.set_ylim(0, 1.45)
     ax.set_xlabel("Volume change ΔV (%)")

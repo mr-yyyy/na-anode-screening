@@ -3,3 +3,6 @@ __pycache__/
 .env
 *.log
 .ipynb_checkpoints/
+
+# 양극 전환 전 백업
+data/extra/*_NVPF_backup*
