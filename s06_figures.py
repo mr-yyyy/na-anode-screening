@@ -54,8 +54,18 @@ def sub(f: str) -> str:
     return re.sub(r"(\d+)", lambda m: "$_{" + m.group(1) + "}$", f)
 
 
-def save(fig, name):
-    fig.savefig(DATA / name, bbox_inches="tight", pad_inches=0.03, facecolor="white")
+PANEL = (4.2, 3.25)  # 슬라이드 그림 칸(인치)과 같은 크기
+AX_FULL = dict(left=0.155, right=0.955, bottom=0.165, top=0.965)
+AX_LEGR = dict(left=0.155, right=0.66, bottom=0.165, top=0.965)  # 범례를 오른쪽 밖에 둘 때
+
+
+def save(fig, name, rect=None):
+    """rect 를 주면 축 위치를 고정하고 그림 크기 그대로 저장(짝 그림끼리 크기·축이 일치)."""
+    if rect is not None:
+        fig.subplots_adjust(**rect)
+        fig.savefig(DATA / name, facecolor="white")
+    else:
+        fig.savefig(DATA / name, bbox_inches="tight", pad_inches=0.03, facecolor="white")
     plt.close(fig)
     print("saved", name)
 
@@ -66,7 +76,7 @@ def fig_energy_map(d):
     v = np.linspace(0, 1.3, 300)
     Q, V = np.meshgrid(q, v)
     E = np.vectorize(energy_density_proxy)(V, Q) / HC_ENERGY
-    fig, ax = plt.subplots(figsize=(4.0, 3.35))
+    fig, ax = plt.subplots(figsize=PANEL)
     cs = ax.contour(Q, V, E, levels=[0.6, 0.8, 1.0, 1.2], colors=LBLUE, linestyles="--", linewidths=1)
     spots = []  # 등고선 라벨은 y≈0.75 부근(빈 곳)에
     for segs in cs.allsegs:
@@ -90,7 +100,7 @@ def fig_energy_map(d):
                 fontsize=8, fontweight="bold", color=ORANGE)
     for a in d["alloys"]:
         ax.scatter(a["Q"], a["V"], s=40, c=NAVY, edgecolor="k", lw=0.5, zorder=5)
-        ax.annotate(sub(a["discharged"]), (a["Q"], a["V"]), (5, 4), textcoords="offset points", fontsize=8.5,
+        ax.annotate(sub(a["discharged"]), (a["Q"], a["V"]), (-6, 6) if a["Q"] > 2000 else (5, 4), textcoords="offset points", fontsize=8.5, ha="right" if a["Q"] > 2000 else "left",
                     color=NAVY)
     ax.set_xscale("log")
     ax.set_xlim(100, 3000)
@@ -102,12 +112,12 @@ def fig_energy_map(d):
     ax.text(0.98, 0.97, f"vs NVPF ({config.CATHODE['voltage']} V)\ncontour: E$_{{cell}}$ / E$_{{HC}}$",
             transform=ax.transAxes, ha="right", va="top", fontsize=8, color=BLUE, zorder=8,
             bbox=dict(boxstyle="square,pad=0.25", fc="white", ec="none", alpha=0.9))
-    save(fig, "fig_energy_map.png")
+    save(fig, "fig_energy_map.png", rect=AX_FULL)
 
 
 def fig_candidate_map(s2):
     """후보 133개: 전압 x 용량, 출처별 색, 조건 창."""
-    fig, ax = plt.subplots(figsize=(4.0, 3.35))
+    fig, ax = plt.subplots(figsize=(3.4, 3.4))
     ok = s2.dropna(subset=["avg_V", "capacity_mAh_g"])
     # 모양은 전부 원, 색으로만 구분
     isu = ok["u_sensitive"] == True  # noqa: E712
@@ -143,7 +153,7 @@ CAT_EN = {"+U 산화물": ("+U oxide", RED), "Ti 산화물": ("Ti oxide", ORANGE
 
 
 def fig_parity(d):
-    fig, ax = plt.subplots(figsize=(4.0, 3.05))
+    fig, ax = plt.subplots(figsize=PANEL)
     lim = (0, 2.0)
     ax.plot(lim, lim, color="k", lw=0.8, ls="--")
     ax.fill_between(lim, [lim[0] - 0.3, lim[1] - 0.3], [lim[0] + 0.3, lim[1] + 0.3], color=GRAY, alpha=0.15, lw=0)
@@ -156,7 +166,6 @@ def fig_parity(d):
                    label=f"{lab} ({len(pts)})\n{err:+.2f} V")
     ax.set_xlim(lim)
     ax.set_ylim(lim)
-    ax.set_aspect("equal")
     ax.set_xlabel("MP DFT avg. voltage (V)")
     ax.set_ylabel("M3GNet avg. voltage (V)")
     ax.legend(loc="center left", bbox_to_anchor=(1.03, 0.5), title="class (n)\nmean error", title_fontsize=8.5,
@@ -164,11 +173,11 @@ def fig_parity(d):
     callout(ax, 1.05, 0.25, 1.58, 0.7, "+U 산화물: 0.85 V 낮게", 1.5, 0.1, ha="center")
     ax.text(0.03, 0.97, f"MAE {d['parity_mae']:.2f} V\nn = {len(d['parity'])}\nband ±0.3 V",
             transform=ax.transAxes, ha="left", va="top", fontsize=8)
-    save(fig, "fig_parity.png")
+    save(fig, "fig_parity.png", rect=AX_LEGR)
 
 
 def fig_tradeoff(d):
-    fig, ax = plt.subplots(figsize=(4.0, 3.05))
+    fig, ax = plt.subplots(figsize=PANEL)
     t = [p for p in d["tradeoff"] if not p["u"] or p["group"] == "최종 후보"]
     sty = {"삽입형": (LBLUE, "insertion"), "합금": (NAVY, "alloy"), "최종 후보": (ORANGE, "final: TiO$_{2}$")}
     for g, (c, lab) in sty.items():
@@ -192,11 +201,11 @@ def fig_tradeoff(d):
     ax.set_xlabel("Volume change ΔV (%)")
     ax.set_ylabel("E$_{cell}$ / E$_{hard\\ carbon}$")
     ax.legend(loc="lower right", handletextpad=0.2)
-    save(fig, "fig_tradeoff.png")
+    save(fig, "fig_tradeoff.png", rect=AX_FULL)
 
 
 def fig_arrhenius(d):
-    fig, ax = plt.subplots(figsize=(4.0, 3.05))
+    fig, ax = plt.subplots(figsize=PANEL)
     names = {FINAL_ID: ("NaTi$_{2}$O$_{4}$ (TiO$_{2}$)", ORANGE, "o"), "Na-Sb": ("Na$_{3}$Sb", NAVY, "o"),
              "Na-P": ("Na$_{3}$P", "#3A9A5B", "o"), "Na-Sn": ("Na$_{15}$Sn$_{4}$", GRAY, "o")}
     summ = {r["id"]: r for r in d["md_summary"]}
@@ -235,7 +244,7 @@ def fig_arrhenius(d):
     ax.set_ylabel("log$_{10}$ D$_{Na}$ (cm$^2$ s$^{-1}$)")
     ax.scatter([], [], s=24, c="#555555", alpha=0.3, edgecolor="none", label="faded: excluded")
     ax.legend(loc="lower left", handletextpad=0.2, borderaxespad=0.3, fontsize=8.5)
-    save(fig, "fig_arrhenius.png")
+    save(fig, "fig_arrhenius.png", rect=AX_FULL)
 
 
 # Materials Studio 기본 색: Ti 회색, O 빨강, Na/Li 보라
@@ -337,7 +346,7 @@ def fig_structures():
 
 def fig_voltage_profile(d):
     """TiO2 계산 전압 계단 vs hard carbon 전형적 곡선(개략도)."""
-    fig, ax = plt.subplots(figsize=(4.0, 3.35))
+    fig, ax = plt.subplots(figsize=PANEL)
     q = np.linspace(0, 300, 200)
     hc = np.where(q < 120, 1.0 - 0.75 * q / 120, 0.25 - 0.17 * (q - 120) / 180)  # 기울기 구간 + 0 V 근처 평탄
     ax.plot(q, hc, color="#555555", lw=1.6, ls="--", label="hard carbon (schematic)")
@@ -353,7 +362,7 @@ def fig_voltage_profile(d):
     ax.set_xlabel("Capacity (mAh g$^{-1}$)")
     ax.set_ylabel("Anode voltage (V vs Na/Na$^+$)")
     ax.legend(loc="upper right")
-    save(fig, "fig_voltage_profile.png")
+    save(fig, "fig_voltage_profile.png", rect=AX_FULL)
 
 
 def fig_funnel(d):
@@ -384,7 +393,7 @@ def fig_msd():
     def load(folder, tag):
         return pd.read_csv(DATA / folder / f"{tag}_msd.csv")
 
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(4.4, 3.6), sharex=False)
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=PANEL, sharex=False)
     for T, c in [(1000, "#F4B183"), (1150, "#ED7D31"), (1300, "#C55A11")]:
         m = load("md_long", f"{FINAL_ID}_{T}K")
         a1.plot(m["t_ps"], m["msd_na"], color=c, lw=1.2, label=f"TiO$_2$ {T} K")
@@ -409,8 +418,7 @@ def fig_msd():
     a2.set_xlabel("t (ps)")
     a2.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=8, handlelength=1.4)
     a2.set_title("(b) framework stability", fontsize=8, loc="left")
-    fig.tight_layout(h_pad=0.8)
-    save(fig, "fig_msd.png")
+    save(fig, "fig_msd.png", rect=dict(left=0.155, right=0.66, bottom=0.155, top=0.93, hspace=0.85))
 
 
 def fig_md_thumb():
