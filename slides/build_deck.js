@@ -1,5 +1,5 @@
 // 발표 자료 v4 — 본인 연구실 양식(제목 상자 · 검은 부제 라벨 · 하단 검은 띠 쪽번호) + 그림 위주 구성
-// 8쪽, 7분 이내: 10 + 25 + 55 + 65 + 55 + 65 + 65 + 50 = 390초 (6분 30초, 넘김 여유 포함 약 6분 50초)
+// 8쪽, 7분 이내: 10 + 20 + 55 + 60 + 50 + 60 + 60 + 50 = 365초 (약 6분, 넘김·숨 고르기 포함 6분 30초 안팎)
 // node build_deck.js <deck_data.json> <out.pptx>   (그림: na_anode_screen/s06_figures.py)
 const fs = require("fs");
 const path = require("path");
@@ -176,7 +176,7 @@ pres.addSection({ title: "Title" });
 {
   const s = pres.addSlide({ masterName: "TITLE", sectionTitle: "Title" });
   s.addText("MLIP-Based Screening of Sodium-Ion Anodes\nBeyond Hard Carbon for Grid-Scale ESS", { placeholder: "title" });
-  s.addNotes("[10초] ESS용 소듐이온전지에서 hard carbon을 대체할 음극을 머신러닝 포텐셜, MLIP로 찾은 연구를 발표하겠습니다.");
+  s.addNotes("[10초] ESS용 소듐이온전지에서 hard carbon을 대체할 음극을 머신러닝 포텐셜로 찾은 연구를 발표하겠습니다.");
 }
 
 // ======================================================================
@@ -202,7 +202,7 @@ pres.addSection({ title: "Overview" });
       { x: x + 0.05, y: y + 1.05, w: w - 0.1, h: 0.5, align: "center", valign: "middle", margin: 0, isTextBox: true });
     if (i < 4) arrowR(s, x + w + 0.04, y + h / 2 - 0.15, 0.17, 0.3);
   });
-  s.addNotes("[25초] 질문은 하나입니다. 3.9 V NVPF 양극을 쓰는 ESS에서 hard carbon을 대체할 Na 음극이 있는가입니다. 먼저 hard carbon의 한계를 보고, M3GNet과 MD로 짠 계산 순서, Li를 Na로 바꿔 만든 후보 데이터, 검증과 확산 계산을 거쳐 결론인 anatase TiO2까지 차례로 말씀드리겠습니다.");
+  s.addNotes("[20초] 질문은 3.9 V NVPF 양극을 쓰는 ESS에서 hard carbon을 대체할 Na 음극이 있는가입니다. hard carbon의 한계, M3GNet과 MD 계산 순서, Li→Na 치환 후보, 검증과 확산, 결론 TiO2 순서로 말씀드리겠습니다.");
 }
 
 // ======================================================================
@@ -215,7 +215,7 @@ pres.addSection({ title: "Background" });
   figure(s, FIG("fig_voltage_profile.png"), 0.6, 1.45, 4.2, 3.65, "voltage profile");
   frame(s, 5.1, FY, 4.4, FHF, `Anode design space (vs NVPF ${DATA.cathode.voltage} V)`);
   figure(s, FIG("fig_energy_map.png"), 5.2, 1.45, 4.2, 3.65, "anode design space");
-  s.addNotes("[55초] 왼쪽은 음극 전압 곡선입니다. 회색 점선은 hard carbon의 전형적인 모양을 그린 개략도로, 용량 대부분이 0 V 근처 평탄 구간에서 나옵니다. 아래 빨간 띠, 0.05 V 아래로 내려가면 빠르게 충전할 때 Na 금속이 석출될 수 있습니다. 주황 선은 이번에 찾은 TiO2의 계산 결과로, 0.89 V에서 평탄합니다. 오른쪽은 NVPF 양극과 짝지었을 때의 셀 에너지를 hard carbon 대비 배수로 그린 지도이고, 점선이 0.6배에서 1.2배 등고선이고, hard carbon은 1배 선 위에 있습니다. 1 V를 넘는 회색 영역은 셀 전압 손실이 커서 뺍니다. Na3Sb, Na3P 같은 합금은 에너지가 높지만 부피 문제가 있어 뒤에서 다룹니다. 그래서 0.05에서 1 V 사이에서 대안을 찾았습니다.");
+  s.addNotes("[55초] 왼쪽 회색 점선은 hard carbon의 전형적인 전압 곡선을 그린 개략도로, 용량 대부분이 0 V 근처 평탄 구간에서 나옵니다. 빨간 띠인 0.05 V 아래에서는 빠른 충전 시 Na 금속이 석출될 수 있습니다. 주황 선은 TiO2 계산 결과로 0.89 V에서 평탄합니다. 오른쪽은 NVPF 양극과 짝지은 셀 에너지를 hard carbon 대비 배수로 그린 지도입니다. 점선은 0.6배에서 1.2배 등고선이고, hard carbon은 1배 위에 있습니다. 1 V를 넘는 회색 영역은 전압 손실이 커서 제외합니다. TiO2는 약 0.7배, 합금들은 1배 이상입니다. 그래서 0.05에서 1 V 사이에서 대안을 찾았습니다.");
 }
 
 // ======================================================================
@@ -247,7 +247,7 @@ pres.addSection({ title: "Workflow" });
     s.addText(`${fn[i + 1].n}`, { x, y: 4.7, w: 1.55, h: 0.35, fontSize: 15, bold: true, align: "center",
       color: i === 4 ? H.accent2 : C.text2, margin: 0, isTextBox: true });
   });
-  s.addNotes("[65초] 계산은 네 단계입니다. 첫째, Materials Project에서 Na 전극 19개와 합금계 10개를 모으고, Li 전극 104개의 Li를 Na로 바꿔 모두 133개 전극계를 만들었습니다. 둘째, 구조 476개를 M3GNet으로 최적화했습니다. 셋째, Na가 들어간 구조와 빠진 구조의 에너지 차이를 Na 개수로 나눠 전압을 구했습니다. 넷째, 남은 후보는 600에서 1300 K MD로 Na 확산을 봤습니다. 아래는 차례로 적용한 다섯 조건입니다. 평균 전압 0.05에서 1 V, 모든 전압 단계가 0 V보다 높을 것, 용량 150 mAh/g 이상, 부피 변화 30 % 이하, 마지막으로 +U 보정을 쓰는 산화물 제외입니다. 후보는 50, 50, 16, 5개를 거쳐 1개가 남았습니다.");
+  s.addNotes("[60초] 계산은 네 단계입니다. 첫째, Materials Project의 Na 전극 19개와 합금계 10개에, Li 전극 104개를 Na로 바꾼 후보를 더해 133개를 만들었습니다. 둘째, 구조 476개를 M3GNet으로 최적화했습니다. 셋째, Na가 들어간 구조와 빠진 구조의 에너지 차이에서 Na 금속 에너지를 빼 전압을 구했습니다. 넷째, ASE로 600에서 1300 K MD를 돌려 Na 확산을 봤습니다. 아래 다섯 조건은 평균 전압 0.05에서 1 V, 모든 전압 단계 0 V 초과, 용량 150 mAh/g 이상, 부피 변화 30 % 이하, +U 산화물 제외이고, 후보는 50, 50, 16, 5개를 거쳐 1개가 남았습니다.");
 }
 
 // ======================================================================
@@ -265,7 +265,7 @@ pres.addSection({ title: "Database" });
   s.addText(`= ${fn[0].n}`, { x: 4.5, y: 4.35, w: 1.0, h: 0.6, fontSize: 18, bold: true, color: C.text2, valign: "middle", margin: 0, isTextBox: true });
   frame(s, 5.9, FY, 3.6, FHF, "Candidates: voltage vs capacity");
   figure(s, FIG("fig_candidate_map.png"), 5.95, 1.45, 3.5, 3.65, "candidate map");
-  s.addNotes("[55초] MP의 Na 전극만으로는 후보가 19개뿐이라 Li 전극을 활용했습니다. 왼쪽은 그 예로, MP의 LiTi2O4에서 보라색 Li를 Na로 바꾸고, Na가 더 크므로 격자를 미리 늘린 뒤 최적화한 구조입니다. 이렇게 104개를 더해 MP Na 19개, 합금 10개와 합쳐 133개가 됐습니다. 오른쪽은 계산을 마친 115개의 전압과 용량입니다. 초록 영역이 전압 조건, 세로 점선 오른쪽이 용량 150 이상입니다. 점 색은 출처를 나타내고, 빨간 점은 다음 장에서 뺄 +U 산화물, 테두리가 있는 주황 점이 최종 후보 TiO2입니다.");
+  s.addNotes("[50초] MP의 Na 전극은 19개뿐이라 Li 전극을 활용했습니다. 왼쪽 MP의 LiTi2O4에서 연보라색 Li를 Na로 바꾸고, Na가 더 크므로 격자를 늘려 최적화한 것이 오른쪽입니다. 이렇게 104개를 더해 Na 전극 19개, 합금 10개와 함께 133개가 됐습니다. 오른쪽 그래프는 계산을 마친 115개의 전압과 용량입니다. 초록 영역이 전압 조건, 세로 점선 오른쪽이 용량 조건이고, 색은 출처, 빨간 점은 뒤에서 뺄 +U 산화물, 주황 점이 최종 TiO2입니다.");
 }
 
 // ======================================================================
@@ -279,7 +279,7 @@ pres.addSection({ title: "Calculation" });
   frame(s, 5.1, FY, 4.4, FH1, "Energy vs volume change");
   figure(s, FIG("fig_tradeoff.png"), 5.2, 1.45, 4.2, 3.3, "trade-off");
   bullets(s, ["Hard carbon보다 에너지가 큰 소재는 모두 alloy(부피 2.3~5배) → ΔV ≤ 30 % 중 최선은 TiO{2}"]);
-  s.addNotes("[65초] 먼저 M3GNet 전압을 MP의 DFT 전압 19개와 비교했습니다. 평균 오차는 0.34 V이고, 회색 띠가 ±0.3 V 범위입니다. Ti 산화물은 평균 0.40 V, 나머지는 0.12 V 높게 나왔지만, Mn과 V가 든 +U 산화물은 0.85 V나 낮게 나왔습니다. DFT의 +U 보정이 M3GNet 학습 데이터와 맞지 않기 때문이라 이 계열은 제외했습니다. 오른쪽은 hard carbon 대비 셀 에너지와 부피 변화입니다. hard carbon보다 에너지가 큰 소재는 빨간 상자 안의 합금뿐이었고, 부피가 2.3에서 5배로 늘어납니다. 초록 띠인 부피 30 % 이내에서 가장 나은 후보가 주황 점, TiO2입니다.");
+  s.addNotes("[60초] 먼저 M3GNet 전압을 DFT 전압 19개와 비교했습니다. 평균 오차는 0.34 V이고 회색 띠가 ±0.3 V입니다. Ti 산화물은 0.40 V, 나머지는 0.12 V 높게 나왔지만, Mn·V가 든 +U 산화물은 0.85 V 낮게 나와 후보에서 제외했습니다. DFT의 +U 보정이 M3GNet 학습 데이터와 맞지 않기 때문입니다. 오른쪽은 hard carbon 대비 셀 에너지와 부피 변화로, 하늘색은 삽입형, 남색은 합금, 회색이 hard carbon입니다. hard carbon보다 에너지가 큰 것은 빨간 상자 안의 합금뿐이었고 부피가 2.3에서 5배 늘어납니다. 초록 띠인 30 % 이내에서 가장 나은 후보가 TiO2입니다.");
 }
 
 // ======================================================================
@@ -292,7 +292,7 @@ pres.addSection({ title: "Calculation" });
   frame(s, 5.1, FY, 4.4, FH1, "Mean squared displacement");
   figure(s, FIG("fig_msd.png"), 5.2, 1.45, 4.2, 3.3, "msd");
   bullets(s, [`TiO{2} E{a} ${f2(TI.Ea_eV)} eV → 1C 충전에는 입자 ≤ ${f1(L_um)} µm 필요`]);
-  s.addNotes("[65초] 다음은 MD로 본 Na 확산입니다. 오른쪽 위는 Na의 평균 제곱 변위로, 기울기가 확산계수입니다. TiO2는 1000, 1150, 1300 K, Na3Sb는 1000 K 결과입니다. 아래는 Na를 뺀 골격 원자의 변위로, 1 Å²를 넘으면 구조가 무너졌다고 봤고, Na15Sn4는 800 K에서 무너져 제외했습니다. 왼쪽 Arrhenius 그림의 흐린 점은 이렇게 뺀 점이고, Na3P와 Na15Sn4는 쓸 수 있는 온도가 부족해 활성화 에너지를 구하지 못했습니다. 직선을 300 K까지 늘리면 TiO2의 활성화 에너지는 0.49 eV이고, 상온 확산계수는 10의 -12승으로 Na3Sb의 10의 -8승보다 약 2만 배 작습니다. 그래서 1C로 충전하려면 입자를 0.7 µm 이하로 만들어야 합니다.");
+  s.addNotes("[60초] 오른쪽 위는 Na의 평균 제곱 변위로, 기울기가 확산계수입니다. TiO2는 세 온도, Na3Sb는 1000 K이고, 점선은 확산으로 인정하는 최소 변위입니다. 아래는 골격 원자의 변위로, 1 Å²를 넘으면 붕괴로 봤습니다. TiO2와 Na3Sb는 안정했고 Na15Sn4는 800 K에서 무너졌습니다. 왼쪽 Arrhenius 그림의 흐린 점은 이렇게 뺀 점이고, Na3P와 Na15Sn4는 점이 부족해 활성화 에너지를 구하지 못했습니다. 300 K로 외삽하면 TiO2의 활성화 에너지는 0.49 eV, 확산계수는 10의 -12승으로 Na3Sb의 10의 -8승보다 약 2만 배 작습니다. 그래서 1C 충전에는 입자를 0.7 µm 이하로 만들어야 합니다.");
 }
 
 // ======================================================================
@@ -320,7 +320,7 @@ pres.addSection({ title: "Conclusion" });
   { x: 6.8, y: 1.5, w: 2.6, h: 2.7, align: "center", valign: "middle", margin: 0, isTextBox: true });
   s.addText("github.com/mr-yyyy/na-anode-screening", { x: 6.75, y: 4.35, w: 2.7, h: 0.3, fontSize: 8.5, color: "7F7F7F", align: "center", margin: 0, isTextBox: true });
   bullets(s, [`석출·부피 팽창 위험이 없는 ESS 음극 — 에너지는 hard carbon의 ${Math.round(F.E_vs_HC * 100)} %`]);
-  s.addNotes("[50초] 정리하면, 다섯 조건을 모두 통과한 음극은 anatase TiO2 하나입니다. Ti 두 개당 Na 하나가 들어가 NaTi2O4가 되고, 평균 전압 0.89 V, 용량 168 mAh/g, 부피 변화 20 %, 활성화 에너지 0.49 eV입니다. 에너지는 hard carbon의 67 %지만 석출과 부피 팽창 위험이 없어 ESS 음극으로 적합합니다. 한계는 전압 오차 0.34 V와 고온 MD를 상온으로 외삽한 점이라, DFT와 NEB로 재확인하고, 느린 확산은 나노 입자와 탄소 코팅으로 보완할 계획입니다. 코드는 아래 GitHub에 공개했습니다. 감사합니다.");
+  s.addNotes("[50초] 다섯 조건을 모두 통과한 음극은 anatase TiO2 하나입니다. Ti 두 개당 Na 하나가 들어가 NaTi2O4가 되고, 평균 0.89 V, 168 mAh/g, 부피 변화 20 %, 활성화 에너지 0.49 eV입니다. 에너지는 hard carbon의 67 %지만 석출과 부피 팽창 위험이 없어 ESS 음극에 적합합니다. 한계는 전압 오차 0.34 V와 고온 MD 외삽이므로 DFT와 NEB로 재확인하고, 느린 확산은 나노 입자와 탄소 코팅으로 보완하겠습니다. 코드는 GitHub에 공개했습니다. 감사합니다.");
 }
 
 (async () => {

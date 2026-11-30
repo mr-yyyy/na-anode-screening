@@ -35,6 +35,7 @@ s03b_tio2_long.py        최종 후보만 추가 MD (1000/1150/1300 K, 100 ps, N
 s04_rank.py              종합 점수와 그림
 s05_export.py            발표용 숫자 정리 (data/deck_data.json), 최종 후보 CIF
 s06_figures.py           발표용 그림 (data/fig_*.png)
+slides/build_deck.js     발표 자료 8쪽 생성 (pptxgenjs, 대본 포함)
 config.py                모든 기준값    common.py  전압·용량 계산    mlip.py  M3GNet 계산기
 ```
 
