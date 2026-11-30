@@ -34,6 +34,7 @@ s03_md_diffusion.py      Langevin NVT MD (600/800/1000 K) → MSD → 확산계�
 s03b_tio2_long.py        최종 후보만 추가 MD (1000/1150/1300 K, 100 ps, Na 공공 2개)
 s04_rank.py              종합 점수와 그림
 s05_export.py            발표용 숫자 정리 (data/deck_data.json), 최종 후보 CIF
+s06_figures.py           발표용 그림 (data/fig_*.png)
 config.py                모든 기준값    common.py  전압·용량 계산    mlip.py  M3GNet 계산기
 ```
 
@@ -64,6 +65,7 @@ python s03_md_diffusion.py --ids sub_TiO2_mp-390_mp-38280 Na-Sb Na-Sn Na-P   # �
 python s03b_tio2_long.py     # 약 2시간
 python s04_rank.py
 python s05_export.py
+python s06_figures.py
 ```
 
 중간에 끊겨도 다시 실행하면 이어서 진행합니다(`data/relaxed/`, `data/md/`에 저장된 결과는 건너뜀).
